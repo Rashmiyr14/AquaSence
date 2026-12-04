@@ -1,6 +1,15 @@
+
+# Backend
 backend/venv/
 backend/.venv/
 backend/uploads/issue-reports/
 backend/__pycache__/
 __pycache__/
 *.pyc
+
+# Frontend
+node_modules/
+dist/
+
+# Environment variables
+.env
