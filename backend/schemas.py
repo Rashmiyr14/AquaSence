@@ -1,7 +1,7 @@
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
 
 class BuildingCreate(BaseModel):
@@ -54,3 +54,22 @@ class AlertResponse(AlertCreate):
     is_resolved: bool
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+class IssueReportResponse(BaseModel):
+    id: int
+    description: str
+    location_name: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    photo_url: str
+    created_at: datetime
+    status: str
+    assigned_to: Optional[str] = None
+    staff_notes: Optional[str] = None
+
+
+class IssueReportUpdate(BaseModel):
+    status: Optional[Literal["New", "Under review", "Resolved"]] = None
+    assigned_to: Optional[str] = Field(default=None, max_length=120)
+    staff_notes: Optional[str] = Field(default=None, max_length=3000)

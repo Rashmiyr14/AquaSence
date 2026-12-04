@@ -25,7 +25,7 @@ def load_water_data(file_path=None):
 
     if file_path is None:
         root = Path(__file__).resolve().parent.parent
-        file_path = root / "data" / "campus_water_data.csv"
+        file_path = root / "data" / "sample_data.csv"
 
     df = pd.read_csv(file_path)
 

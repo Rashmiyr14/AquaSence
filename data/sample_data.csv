@@ -1,0 +1,13 @@
+record_id,timestamp,interval_minutes,building_id,building_name,tank_id,tank_capacity_liters,start_level_percentage,end_level_percentage,water_supply_liters,water_consumption_liters,occupancy_count,water_source,data_source
+1,2026-12-01T08:00:00,1440,1,Main Block,T-101,10000,50,56,1600,1000,800,Municipal,demo
+2,2026-12-02T08:00:00,1440,1,Main Block,T-101,10000,56,61,1500,1000,810,Municipal,demo
+3,2026-12-03T08:00:00,1440,1,Main Block,T-101,10000,61,66,1600,1100,805,Municipal,demo
+4,2026-12-04T08:00:00,1440,1,Main Block,T-101,10000,66,71,1550,1050,820,Municipal,demo
+5,2026-12-01T08:00:00,1440,2,Hostel,T-201,10000,60,54,1000,1600,600,Municipal,demo
+6,2026-12-02T08:00:00,1440,2,Hostel,T-201,10000,54,42,500,1700,610,Municipal,demo
+7,2026-12-03T08:00:00,1440,2,Hostel,T-201,10000,42,27,300,1800,620,Municipal,demo
+8,2026-12-04T08:00:00,1440,2,Hostel,T-201,10000,27,7.5,300,2250,680,Municipal,demo
+9,2026-12-01T08:00:00,1440,3,Library,T-301,5000,70,72,400,300,200,Municipal,demo
+10,2026-12-02T08:00:00,1440,3,Library,T-301,5000,72,74,400,300,195,Municipal,demo
+11,2026-12-03T08:00:00,1440,3,Library,T-301,5000,74,75,400,350,205,Municipal,demo
+12,2026-12-04T08:00:00,1440,3,Library,T-301,5000,75,75,400,400,210,Municipal,demo

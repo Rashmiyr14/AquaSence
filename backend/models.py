@@ -1,7 +1,7 @@
 
 from sqlalchemy import (
     Column, Integer, String, Float,
-    DateTime, Boolean, ForeignKey
+    DateTime, Boolean, ForeignKey, Text
 )
 from sqlalchemy.orm import relationship
 from datetime import datetime
@@ -68,3 +68,18 @@ class Alert(Base):
 
     building_id = Column(Integer, ForeignKey("buildings.id"), nullable=True)
     tank_id = Column(Integer, ForeignKey("tanks.id"), nullable=True)
+
+
+class IssueReport(Base):
+    __tablename__ = "issue_reports"
+
+    id = Column(Integer, primary_key=True, index=True)
+    description = Column(Text, nullable=False)
+    location_name = Column(String(200), nullable=True)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    photo_filename = Column(String(80), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    status = Column(String(32), nullable=False, default="New", server_default="New")
+    assigned_to = Column(String(120), nullable=True)
+    staff_notes = Column(Text, nullable=True)

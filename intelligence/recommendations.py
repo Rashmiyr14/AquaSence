@@ -1,12 +1,15 @@
 
-from pathlib import Path
-
 from intelligence.anomaly_detection import (
+    analyse_water_balance,
+    detect_consumption_anomalies,
+    get_latest_tank_status,
     load_water_data,
-    run_anomaly_detection
 )
-
-from intelligence.forecasting import run_forecasting
+from intelligence.forecasting import (
+    calculate_daily_usage,
+    estimate_water_shortage,
+    forecast_building_demand,
+)
 
 
 def generate_recommendations(
@@ -135,11 +138,11 @@ def run_recommendation_engine(file_path=None):
 
     df = load_water_data(file_path)
 
-    balance, consumption, tank_status = (
-        run_anomaly_detection(file_path)
-    )
-
-    forecasts, shortages = run_forecasting(file_path)
+    balance = analyse_water_balance(df)
+    consumption = detect_consumption_anomalies(df)
+    tank_status = get_latest_tank_status(df)
+    forecasts = forecast_building_demand(df)
+    shortages = estimate_water_shortage(df, forecasts)
 
     recommendations = generate_recommendations(
         balance,
@@ -149,6 +152,21 @@ def run_recommendation_engine(file_path=None):
     )
 
     return {
+        "summary": {
+            "record_count": int(len(df)),
+            "total_buildings": int(df["building_id"].nunique()),
+            "total_tanks": int(df["tank_id"].nunique()),
+            "total_consumption_liters": round(
+                float(df["water_consumption_liters"].sum()), 2
+            ),
+            "total_supply_liters": round(
+                float(df["water_supply_liters"].sum()), 2
+            ),
+            "available_water_liters": round(
+                float(tank_status["available_water_liters"].sum()), 2
+            ),
+        },
+        "daily_usage": calculate_daily_usage(df),
         "balance_analysis": balance,
         "consumption_analysis": consumption,
         "tank_status": tank_status,
